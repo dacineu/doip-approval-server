@@ -1,0 +1,15 @@
+[Unit]
+Description=DOIP Approval Server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/doip-approval-server -config %h/.config/doip-approval-server/config.json
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# If you need to bind to privileged ports (<1024), you might need CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=default.target
